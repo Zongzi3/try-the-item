@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>课程下载 - 学习助手平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 保持与主页面相同的Tailwind配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        neutral: '#6B7280'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .card-shadow {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            }
+            .hover-lift {
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+            }
+            .hover-lift:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+            .topic-card {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <!-- 导航栏 - 与主页面保持一致 -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-graduation-cap text-primary text-2xl"></i>
+                <h1 class="text-xl font-bold text-gray-800">学习助手</h1>
+            </div>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html#download" class="text-primary font-medium">课程下载</a>
+                <a href="index.html#tour" class="text-gray-600 hover:text-primary transition-colors">参观助手</a>
+                <a href="index.html#games" class="text-gray-600 hover:text-primary transition-colors">课后游戏</a>
+            </nav>
+            <button class="md:hidden text-gray-600 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 页面标题区域 -->
+    <section class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-12 md:py-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                    <h2 class="text-2xl md:text-4xl font-bold mb-2">课程下载中心</h2>
+                    <p class="opacity-90">选择以下主题，下载相关学习资料</p>
+                </div>
+                <a href="index.html" class="mt-4 md:mt-0 inline-flex items-center text-white hover:text-blue-100 transition-colors">
+                    <i class="fa fa-arrow-left mr-2"></i> 返回首页
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 主要内容区 - 五个主题 -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 主题1 -->
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover-lift topic-card">
+                <div class="h-48 bg-blue-100 relative overflow-hidden">
+                    <img src="https://picsum.photos/id/1031/800/600" alt="上海城市风光" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    <div class="absolute inset-0 bg-primary/30 flex items-center justify-center">
+                        <i class="fa fa-building text-white text-6xl"></i>
+                    </div>
+                </div>
+                <div class="p-6 flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">上海的变迁与发展</h3>
+                    <p class="text-gray-600 mb-4">探索上海从近代到现代的城市变迁历程，了解其在经济、文化等方面的发展轨迹。</p>
+                    <div class="text-sm text-gray-500 mb-4">
+                        <span class="inline-block mr-4"><i class="fa fa-file-pdf-o mr-1"></i> 5份PDF资料</span>
+                        <span><i class="fa fa-file-powerpoint-o mr-1"></i> 2个PPT课件</span>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-2 px-4 rounded-lg transition-colors flex items-center justify-center">
+                        <i class="fa fa-download mr-2"></i> 下载资料包
+                    </button>
+                </div>
+            </div>
+
+            <!-- 主题2 -->
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover-lift topic-card">
+                <div class="h-48 bg-red-100 relative overflow-hidden">
+                    <img src="https://picsum.photos/id/1025/800/600" alt="辛亥革命历史图片" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    <div class="absolute inset-0 bg-red-500/30 flex items-center justify-center">
+                        <i class="fa fa-flag text-white text-6xl"></i>
+                    </div>
+                </div>
+                <div class="p-6 flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">辛亥革命 上海光复</h3>
+                    <p class="text-gray-600 mb-4">深入了解辛亥革命时期上海光复的历史背景、过程及其对中国近代化进程的影响。</p>
+                    <div class="text-sm text-gray-500 mb-4">
+                        <span class="inline-block mr-4"><i class="fa fa-file-pdf-o mr-1"></i> 7份PDF资料</span>
+                        <span><i class="fa fa-file-video-o mr-1"></i> 1段视频</span>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button class="w-full bg-red-500 hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-colors flex items-center justify-center">
+                        <i class="fa fa-download mr-2"></i> 下载资料包
+                    </button>
+                </div>
+            </div>
+
+            <!-- 主题3 -->
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover-lift topic-card">
+                <div class="h-48 bg-red-100 relative overflow-hidden">
+                    <img src="https://picsum.photos/id/1059/800/600" alt="中共一大会址" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    <div class="absolute inset-0 bg-red-600/30 flex items-center justify-center">
+                        <i class="fa fa-star text-white text-6xl"></i>
+                    </div>
+                </div>
+                <div class="p-6 flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">中国共产党诞生在上海</h3>
+                    <p class="text-gray-600 mb-4">回顾中国共产党在上海诞生的历史过程，理解其历史必然性和伟大意义。</p>
+                    <div class="text-sm text-gray-500 mb-4">
+                        <span class="inline-block mr-4"><i class="fa fa-file-pdf-o mr-1"></i> 6份PDF资料</span>
+                        <span><i class="fa fa-file-powerpoint-o mr-1"></i> 3个PPT课件</span>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button class="w-full bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition-colors flex items-center justify-center">
+                        <i class="fa fa-download mr-2"></i> 下载资料包
+                    </button>
+                </div>
+            </div>
+
+            <!-- 主题4 -->
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover-lift topic-card">
+                <div class="h-48 bg-green-100 relative overflow-hidden">
+                    <img src="https://picsum.photos/id/20/800/600" alt="旧式学堂场景" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    <div class="absolute inset-0 bg-green-500/30 flex items-center justify-center">
+                        <i class="fa fa-book text-white text-6xl"></i>
+                    </div>
+                </div>
+                <div class="p-6 flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">教育的萌芽与传承</h3>
+                    <p class="text-gray-600 mb-4">梳理上海近代教育的发展脉络，探讨教育思想的演变及其对社会进步的推动作用。</p>
+                    <div class="text-sm text-gray-500 mb-4">
+                        <span class="inline-block mr-4"><i class="fa fa-file-pdf-o mr-1"></i> 4份PDF资料</span>
+                        <span><i class="fa fa-file-excel-o mr-1"></i> 1份数据表</span>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button class="w-full bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-4 rounded-lg transition-colors flex items-center justify-center">
+                        <i class="fa fa-download mr-2"></i> 下载资料包
+                    </button>
+                </div>
+            </div>
+
+            <!-- 主题5 -->
+            <div class="bg-white rounded-xl overflow-hidden card-shadow hover-lift topic-card md:col-span-2 lg:col-span-1">
+                <div class="h-48 bg-yellow-100 relative overflow-hidden">
+                    <img src="https://picsum.photos/id/1071/800/600" alt="老上海生活场景" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    <div class="absolute inset-0 bg-yellow-500/30 flex items-center justify-center">
+                        <i class="fa fa-home text-white text-6xl"></i>
+                    </div>
+                </div>
+                <div class="p-6 flex-grow">
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">生活中的老上海</h3>
+                    <p class="text-gray-600 mb-4">透过日常生活的视角，感受老上海的市井风情、民俗文化和社会百态。</p>
+                    <div class="text-sm text-gray-500 mb-4">
+                        <span class="inline-block mr-4"><i class="fa fa-file-pdf-o mr-1"></i> 8份PDF资料</span>
+                        <span><i class="fa fa-image mr-1"></i> 20张历史照片</span>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <button class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-2 px-4 rounded-lg transition-colors flex items-center justify-center">
+                        <i class="fa fa-download mr-2"></i> 下载资料包
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 资料说明 -->
+        <div class="mt-12 bg-blue-50 rounded-xl p-6 border border-blue-100">
+            <h4 class="text-lg font-bold text-gray-800 mb-3 flex items-center">
+                <i class="fa fa-info-circle text-primary mr-2"></i> 资料说明
+            </h4>
+            <ul class="text-gray-600 space-y-2">
+                <li class="flex items-start">
+                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                    <span>所有资料均经过专业审核，适合教学和研究使用</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                    <span>下载的资料包包含相关主题的多种格式文件，方便不同场景使用</span>
+                </li>
+                <li class="flex items-start">
+                    <i class="fa fa-check-circle text-primary mt-1 mr-2"></i>
+                    <span>资料会定期更新，建议定期查看获取最新内容</span>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- 页脚 - 与主页面保持一致 -->
+    <footer class="bg-gray-800 text-white py-10 mt-16">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <i class="fa fa-graduation-cap text-primary text-2xl"></i>
+                        <span class="text-xl font-bold">学习助手</span>
+                    </div>
+                    <p class="text-gray-400 mt-2">让学习更高效，娱乐更有意义</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fa fa-envelope text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 学习助手平台. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 下载按钮交互效果
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function() {
+                const originalText = this.innerHTML;
+                this.disabled = true;
+                this.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i> 正在准备...';
+                
+                // 模拟下载过程
+                setTimeout(() => {
+                    this.innerHTML = '<i class="fa fa-check mr-2"></i> 下载完成';
+                    
+                    // 恢复按钮状态
+                    setTimeout(() => {
+                        this.disabled = false;
+                        this.innerHTML = originalText;
+                    }, 2000);
+                }, 1500);
+            });
+        });
+
+        // 移动端菜单切换
+        const menuButton = document.querySelector('button.md\\:hidden');
+        menuButton.addEventListener('click', () => {
+            alert('在完整实现中，这里会显示/隐藏移动端导航菜单');
+        });
+    </script>
+</body>
+</html>
